@@ -12,7 +12,9 @@ import Skills from "./pages/Skills";
 function AppLayout() {
   const location = useLocation();
   const hideChrome =
-    location.pathname === "/" || location.pathname === "/experience";
+    location.pathname === "/" ||
+    location.pathname === "/experience" ||
+    location.pathname === "/skills";
 
   return (
     <>
