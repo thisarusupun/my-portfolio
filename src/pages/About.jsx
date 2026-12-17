@@ -11,7 +11,7 @@ function About() {
       className={`${
         theme
           ? "bg-gradient-to-b from-gray-900 to-black text-white"
-          : "bg-gray-200 text-black"
+          : "bg-slate-50 text-slate-900"
       }
             w-full h-auto sm:min-h-screen sm:h-auto pt-[60px] pb-[10px] px-[10px] sm:px-[50px] md:px-[100px]`}
     >

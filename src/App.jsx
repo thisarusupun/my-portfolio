@@ -1,28 +1,42 @@
-import Navbar from "./components/Navbar"
-import About from "./pages/About"
-import Contacts from "./pages/Contacts"
-import Home from "./pages/Home"
-import Projects from "./pages/Projects"
-import Skills from "./pages/Skills"
-import SocialIconBar from "./components/SocialIconBar"
-import ThemeContextProvider from "./context/ThemeContextProvider"
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import About from "./pages/About";
+import Contacts from "./pages/Contacts";
+import Experience from "./pages/Experience";
+import Home from "./pages/Home";
+import Projects from "./pages/Projects";
+import Skills from "./pages/Skills";
+import SocialIconBar from "./components/SocialIconBar";
+import ThemeContextProvider from "./context/ThemeContextProvider";
 
-function App() {
-  
+function AppLayout() {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
   return (
-
-    <ThemeContextProvider>
-
-      <Navbar/>
-      <Home/>
-      <About/>
-      <Skills/>
-      <Projects/>
-      <Contacts/>
-      <SocialIconBar/>
-
-    </ThemeContextProvider>
-  )
+    <>
+      {!isHome && <Navbar />}
+      {!isHome && <SocialIconBar />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/experience" element={<Experience />} />
+        <Route path="/skills" element={<Skills />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/contacts" element={<Contacts />} />
+      </Routes>
+    </>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <ThemeContextProvider>
+      <BrowserRouter>
+        <AppLayout />
+      </BrowserRouter>
+    </ThemeContextProvider>
+  );
+}
+
+export default App;

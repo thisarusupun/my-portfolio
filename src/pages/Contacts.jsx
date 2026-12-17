@@ -10,7 +10,7 @@ function Contacts() {
       className={`${
         theme
           ? "bg-gradient-to-b from-gray-900 to-black text-white"
-          : "bg-gray-200 text-black"
+          : "bg-slate-50 text-slate-900"
       }
             w-full h-auto sm:min-h-screen sm:h-auto pt-[60px] pb-[10px] px-[10px] sm:px-[50px] md:px-[100px]`}
     >
@@ -32,21 +32,27 @@ function Contacts() {
               type="text"
               name="name"
               placeholder="Enter your name"
-              className="p-2 bg-transparent border-2 rounded-md text-white focus:outline-none"
+              className={`p-2 bg-transparent border-2 rounded-md focus:outline-none ${
+                theme ? "text-white border-gray-500" : "text-slate-900 border-slate-300"
+              }`}
             />
 
             <input
               type="text"
               name="email"
               placeholder="Enter your email"
-              className="my-4 p-2 bg-transparent border-2 rounded-md text-white focus:outline-none"
+              className={`my-4 p-2 bg-transparent border-2 rounded-md focus:outline-none ${
+                theme ? "text-white border-gray-500" : "text-slate-900 border-slate-300"
+              }`}
             />
 
             <textarea
               name="message"
               placeholder="Enter your text"
               rows="7"
-              className="p-2 bg-transparent border-2 rounded-md text-white focus:outline-none"
+              className={`p-2 bg-transparent border-2 rounded-md focus:outline-none ${
+                theme ? "text-white border-gray-500" : "text-slate-900 border-slate-300"
+              }`}
             ></textarea>
 
             <button className="text-white bg-gradient-to-b from-cyan-500 to-blue-500 px-6 py-3 my-8 mx-auto flex items-center rounded-md hover:scale-110 duration-300">
