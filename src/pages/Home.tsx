@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   HiArrowUpRight,
   HiOutlineBriefcase,
@@ -33,11 +34,14 @@ interface SkillPreview {
   src: string;
 }
 
-interface ExperiencePreview {
+interface CompanyCard {
+  id: string;
+  company: string;
   role: string;
-  org: string;
-  period: string;
-  current?: boolean;
+  monogram: string;
+  logoGradient: string;
+  activeShadow: string;
+  accentText: string;
 }
 
 interface ProjectPreview {
@@ -46,38 +50,59 @@ interface ProjectPreview {
   src: string;
 }
 
+type OrbitSlot = "center" | "right" | "left";
+
 const skillPreviews: SkillPreview[] = [
-  { name: "React", src: ReactJS },
-  { name: "TypeScript", src: TypeScript },
-  { name: "Next.js", src: NextJS },
-  { name: "Node.js", src: NodeJS },
   { name: "Java", src: Java },
   { name: "Spring Boot", src: SpringBoot },
-  { name: "NestJS", src: NestJS },
-  { name: "Express", src: ExpressJS },
-  { name: "JavaScript", src: JavaScript },
-  { name: "Tailwind", src: Tailwind },
+  { name: "React", src: ReactJS },
+  { name: "TypeScript", src: TypeScript },
   { name: "Docker", src: Docker },
   { name: "MongoDB", src: Mongo },
   { name: "MySQL", src: MySQL },
+  { name: "Tailwind", src: Tailwind },
+  { name: "Node.js", src: NodeJS },
+  { name: "Next.js", src: NextJS },
+  { name: "NestJS", src: NestJS },
+  { name: "Express", src: ExpressJS },
+  { name: "JavaScript", src: JavaScript },
   { name: "HTML", src: HTML },
   { name: "CSS", src: CSS },
   { name: "GitHub", src: GitHub },
 ];
 
-const experiencePreviews: ExperiencePreview[] = [
+// Initial positions: index 0 -> center (Pearson), index 1 -> right (BeeFam), index 2 -> left (High TechX)
+const companyCards: CompanyCard[] = [
   {
-    role: "Full-Stack Developer Trainee",
-    org: "Trainee Program",
-    period: "Present",
-    current: true,
+    id: "pearson",
+    company: "Pearson",
+    role: "Software Eng.",
+    monogram: "P",
+    logoGradient: "from-[#005a70] via-[#007fa3] to-emerald-500",
+    activeShadow: "shadow-[0_18px_36px_-10px_rgba(0,127,163,0.42)]",
+    accentText: "text-teal-700",
   },
   {
-    role: "BSc (Hons) Civil Engineering",
-    org: "University of Moratuwa",
-    period: "2019 – 2023",
+    id: "beefam",
+    company: "BeeFam",
+    role: "Developer",
+    monogram: "BF",
+    logoGradient: "from-amber-400 via-orange-400 to-yellow-500",
+    activeShadow: "shadow-[0_18px_36px_-10px_rgba(245,158,11,0.42)]",
+    accentText: "text-amber-700",
+  },
+  {
+    id: "high-techx",
+    company: "High TechX",
+    role: "Assoc. SWE",
+    monogram: "HT",
+    logoGradient: "from-blue-600 via-indigo-500 to-cyan-500",
+    activeShadow: "shadow-[0_18px_36px_-10px_rgba(59,130,246,0.42)]",
+    accentText: "text-indigo-700",
   },
 ];
+
+const slotOrder: OrbitSlot[] = ["center", "right", "left"];
 
 const projectPreviews: ProjectPreview[] = [
   { name: "Chat App", tag: "Realtime", src: chatapp },
@@ -88,6 +113,24 @@ const projectPreviews: ProjectPreview[] = [
 
 function Home() {
   const navigate = useNavigate();
+  const [orbitStep, setOrbitStep] = useState(0);
+
+  useEffect(() => {
+    let intervalId: number | undefined;
+    const startTimer = window.setTimeout(() => {
+      setOrbitStep((prev) => (prev + 1) % companyCards.length);
+      intervalId = window.setInterval(() => {
+        setOrbitStep((prev) => (prev + 1) % companyCards.length);
+      }, 4000);
+    }, 2200);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      if (intervalId !== undefined) {
+        window.clearInterval(intervalId);
+      }
+    };
+  }, []);
 
   return (
     <main className="relative min-h-[100dvh] w-full overflow-x-hidden bg-[#f5f7fc] text-slate-900">
@@ -156,11 +199,11 @@ function Home() {
                     Thisaru Supun
                   </p>
                   <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
-                    Full-Stack Developer
+                    Software Engineer @ Pearson
                   </p>
                   <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
-                    Curious &amp; creative problem solver building modern web
-                    experiences.
+                    Microservices, React micro-frontends, AWS &amp; Agentic AI ·
+                    MSc CS @ UoM.
                   </p>
                 </div>
               </div>
@@ -204,7 +247,7 @@ function Home() {
                     />
                   </span>
                   <span className="rounded-full border border-emerald-200/80 bg-white/80 px-3 py-1 text-xs font-semibold tracking-wide text-emerald-700">
-                    Journey
+                    Career Journey
                   </span>
                 </div>
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-emerald-400 group-hover:bg-emerald-600 group-hover:text-white">
@@ -212,36 +255,64 @@ function Home() {
                 </span>
               </div>
 
-              {/* Preview: Mini Timeline */}
-              <div className="relative my-6 space-y-3">
-                {experiencePreviews.map((item) => (
+              {/* Preview: 3 Square Company Cards Smoothly Circling Every 4s */}
+              <div className="relative my-4 flex flex-col items-center">
+                <div className="relative flex h-36 w-full items-center justify-center sm:h-40">
+                  {/* Subtle orbital track */}
                   <div
-                    key={item.role}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-white/90 bg-white/75 px-4 py-3 shadow-[0_6px_20px_-8px_rgba(16,185,129,0.18)] backdrop-blur-md transition-transform duration-300 group-hover:translate-x-1"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span
-                        className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                          item.current
-                            ? "bg-emerald-500 ring-4 ring-emerald-500/20"
-                            : "bg-teal-300 ring-4 ring-teal-400/15"
+                    className="pointer-events-none absolute h-20 w-[235px] rounded-full border border-dashed border-emerald-300/70 bg-emerald-100/20 sm:h-24 sm:w-[300px]"
+                    aria-hidden="true"
+                  />
+
+                  {companyCards.map((item, idx) => {
+                    const slotIndex =
+                      (idx - orbitStep + companyCards.length) %
+                      companyCards.length;
+                    const slot = slotOrder[slotIndex];
+                    const isCenter = slot === "center";
+
+                    return (
+                      <div
+                        key={item.id}
+                        className={`orbit-card orbit-slot-${slot} flex h-24 w-24 flex-col items-center justify-center rounded-2xl border-2 bg-white/95 p-2.5 backdrop-blur-md sm:h-[108px] sm:w-[108px] ${
+                          isCenter
+                            ? `border-white ${item.activeShadow} ring-2 ring-emerald-400/35`
+                            : "border-white/80 shadow-md"
                         }`}
-                        aria-hidden="true"
-                      />
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-slate-800">
+                      >
+                        <div
+                          className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${item.logoGradient} text-white shadow-sm sm:h-12 sm:w-12`}
+                        >
+                          <span className="text-lg font-black tracking-tight sm:text-xl">
+                            {item.monogram}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 w-full truncate text-center text-[11px] font-extrabold text-slate-800 sm:text-xs">
+                          {item.company}
+                        </p>
+                        <p
+                          className={`w-full truncate text-center text-[9px] font-semibold ${item.accentText}`}
+                        >
                           {item.role}
                         </p>
-                        <p className="truncate text-xs text-slate-500">
-                          {item.org}
-                        </p>
                       </div>
-                    </div>
-                    <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
-                      {item.period}
-                    </span>
-                  </div>
-                ))}
+                    );
+                  })}
+                </div>
+
+                {/* Position indicator dots */}
+                <div className="mt-1 flex items-center gap-1.5" aria-hidden="true">
+                  {companyCards.map((item, idx) => (
+                    <span
+                      key={item.id}
+                      className={`h-1.5 rounded-full transition-all duration-500 ${
+                        idx === orbitStep
+                          ? "w-5 bg-emerald-500"
+                          : "w-1.5 bg-emerald-300/70"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
 
               {/* Footer Title */}
@@ -250,7 +321,7 @@ function Home() {
                   Experience
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Roles, training &amp; milestones
+                  Pearson, High TechX Solutions &amp; BeeFam
                 </p>
               </div>
             </button>
@@ -283,7 +354,7 @@ function Home() {
                     />
                   </span>
                   <span className="rounded-full border border-amber-200/80 bg-white/80 px-3 py-1 text-xs font-semibold tracking-wide text-amber-700">
-                    {skillPreviews.length} Technologies
+                    Full-Stack · Cloud · AI
                   </span>
                 </div>
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-amber-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-amber-400 group-hover:bg-orange-500 group-hover:text-white">
@@ -318,7 +389,7 @@ function Home() {
                   Skills
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Languages, frameworks &amp; tooling
+                  Backend, frontend, DevOps &amp; agentic AI
                 </p>
               </div>
             </button>
@@ -351,7 +422,7 @@ function Home() {
                     />
                   </span>
                   <span className="rounded-full border border-sky-200/80 bg-white/80 px-3 py-1 text-xs font-semibold tracking-wide text-sky-700">
-                    6 Featured Works
+                    AI &amp; Web Works
                   </span>
                 </div>
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sky-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-sky-400 group-hover:bg-blue-600 group-hover:text-white">
@@ -391,7 +462,7 @@ function Home() {
                   Projects
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Web apps, live demos &amp; source code
+                  AI E-Commerce, microservices &amp; web apps
                 </p>
               </div>
             </button>
