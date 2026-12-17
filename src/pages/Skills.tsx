@@ -2,44 +2,51 @@ import type { IconType } from "react-icons";
 import { FaAws } from "react-icons/fa";
 import {
   HiArrowLeft,
+  HiOutlineArrowsRightLeft,
+  HiOutlineBolt,
   HiOutlineCircleStack,
   HiOutlineCloud,
   HiOutlineCodeBracket,
+  HiOutlineCpuChip,
+  HiOutlineDocumentMagnifyingGlass,
+  HiOutlineEye,
   HiOutlineGlobeAlt,
   HiOutlineSparkles,
 } from "react-icons/hi2";
 import {
   SiApachekafka,
   SiFastapi,
+  SiGithubactions,
   SiGitlab,
   SiGo,
   SiGraphql,
+  SiJsonwebtokens,
   SiKubernetes,
+  SiLangchain,
+  SiLanggraph,
+  SiModelcontextprotocol,
   SiNewrelic,
+  SiOpenapiinitiative,
   SiOpentelemetry,
   SiPostgresql,
   SiPython,
+  SiQdrant,
+  SiReactquery,
   SiRedis,
   SiRedux,
   SiRust,
   SiSnyk,
+  SiSonarqubeserver,
   SiTerraform,
   SiVite,
 } from "react-icons/si";
 import { TbSql } from "react-icons/tb";
 import { useNavigate } from "react-router-dom";
-import CSS from "../assets/skills/css.png";
 import Docker from "../assets/skills/docker.png";
-import ExpressJS from "../assets/skills/expressjs.png";
-import GitHub from "../assets/skills/github.png";
-import HTML from "../assets/skills/html.png";
 import Java from "../assets/skills/java.png";
 import JavaScript from "../assets/skills/javascript.png";
 import Mongo from "../assets/skills/mongo.png";
 import MySQL from "../assets/skills/mysql.png";
-import NestJS from "../assets/skills/nestjs.png";
-import NextJS from "../assets/skills/nextjs.png";
-import NodeJS from "../assets/skills/nodejs.png";
 import ReactJS from "../assets/skills/react.png";
 import SpringBoot from "../assets/skills/springboot.png";
 import Tailwind from "../assets/skills/tailwind.png";
@@ -64,6 +71,7 @@ interface SkillCategoryTile {
   iconBadgeShadow: string;
   pillClasses: string;
   gridCols: string;
+  spanClasses?: string;
   skills: SkillEntry[];
 }
 
@@ -93,7 +101,7 @@ const skillTiles: SkillCategoryTile[] = [
   {
     id: "frameworks",
     title: "Frameworks & Web",
-    subtitle: "Backend microservices, APIs & modern UI",
+    subtitle: "Backend microservices, APIs & frontend",
     HeaderIcon: HiOutlineGlobeAlt,
     auraGradient: "from-sky-400/30 via-blue-500/20 to-indigo-400/30",
     surfaceGradient: "from-white via-sky-50/50 to-blue-50/80",
@@ -104,19 +112,34 @@ const skillTiles: SkillCategoryTile[] = [
     gridCols: "grid-cols-3 sm:grid-cols-4 lg:grid-cols-5",
     skills: [
       { name: "Spring Boot", src: SpringBoot },
-      { name: "React JS", src: ReactJS },
-      { name: "Next JS", src: NextJS },
       { name: "FastAPI", Icon: SiFastapi, iconColor: "text-[#009688]" },
-      { name: "Kafka", Icon: SiApachekafka, iconColor: "text-slate-800" },
-      { name: "Node JS", src: NodeJS },
-      { name: "Nest JS", src: NestJS },
-      { name: "Express JS", src: ExpressJS },
+      { name: "React.js", src: ReactJS },
       { name: "Redux", Icon: SiRedux, iconColor: "text-[#764ABC]" },
-      { name: "GraphQL", Icon: SiGraphql, iconColor: "text-[#E10098]" },
-      { name: "Tailwind", src: Tailwind },
+      {
+        name: "TanStack Query",
+        Icon: SiReactquery,
+        iconColor: "text-[#FF4154]",
+      },
+      { name: "Tailwind CSS", src: Tailwind },
       { name: "Vite", Icon: SiVite, iconColor: "text-[#646CFF]" },
-      { name: "HTML", src: HTML },
-      { name: "CSS", src: CSS },
+      { name: "Kafka", Icon: SiApachekafka, iconColor: "text-slate-800" },
+      { name: "GraphQL", Icon: SiGraphql, iconColor: "text-[#E10098]" },
+      {
+        name: "REST",
+        Icon: SiOpenapiinitiative,
+        iconColor: "text-[#6BA539]",
+      },
+      {
+        name: "gRPC",
+        Icon: HiOutlineArrowsRightLeft,
+        iconColor: "text-[#244C5A]",
+      },
+      { name: "WebSocket", Icon: HiOutlineBolt, iconColor: "text-sky-600" },
+      {
+        name: "JWT & OAuth2",
+        Icon: SiJsonwebtokens,
+        iconColor: "text-rose-600",
+      },
     ],
   },
   {
@@ -135,18 +158,18 @@ const skillTiles: SkillCategoryTile[] = [
       { name: "MySQL", src: MySQL },
       { name: "PostgreSQL", Icon: SiPostgresql, iconColor: "text-[#336791]" },
       { name: "MongoDB", src: Mongo },
-      { name: "Redis", Icon: SiRedis, iconColor: "text-[#DC382D]" },
       {
         name: "DynamoDB",
         Icon: HiOutlineCircleStack,
         iconColor: "text-[#4053D6]",
       },
+      { name: "Redis", Icon: SiRedis, iconColor: "text-[#DC382D]" },
     ],
   },
   {
     id: "devops",
     title: "DevOps & Cloud",
-    subtitle: "Containers, AWS, CI/CD & observability",
+    subtitle: "AWS, containers, CI/CD & observability",
     HeaderIcon: HiOutlineCloud,
     auraGradient: "from-amber-400/30 via-orange-400/20 to-rose-400/30",
     surfaceGradient: "from-white via-amber-50/50 to-orange-50/80",
@@ -160,15 +183,59 @@ const skillTiles: SkillCategoryTile[] = [
       { name: "Docker", src: Docker },
       { name: "Kubernetes", Icon: SiKubernetes, iconColor: "text-[#326CE5]" },
       { name: "Terraform", Icon: SiTerraform, iconColor: "text-[#7B42BC]" },
-      { name: "GitLab CI", Icon: SiGitlab, iconColor: "text-[#FC6D26]" },
-      { name: "GitHub", src: GitHub },
+      { name: "GitLab CI/CD", Icon: SiGitlab, iconColor: "text-[#FC6D26]" },
+      {
+        name: "GitHub Actions",
+        Icon: SiGithubactions,
+        iconColor: "text-[#2088FF]",
+      },
       {
         name: "OpenTelemetry",
         Icon: SiOpentelemetry,
         iconColor: "text-[#425CC7]",
       },
       { name: "New Relic", Icon: SiNewrelic, iconColor: "text-[#008C99]" },
+      {
+        name: "SonarQube",
+        Icon: SiSonarqubeserver,
+        iconColor: "text-[#4E9BCD]",
+      },
       { name: "Snyk", Icon: SiSnyk, iconColor: "text-[#4C4A73]" },
+    ],
+  },
+  {
+    id: "ai-tools",
+    title: "AI & Agents",
+    subtitle: "Agentic workflows, LLM orchestration & retrieval",
+    HeaderIcon: HiOutlineCpuChip,
+    auraGradient: "from-fuchsia-400/30 via-purple-400/20 to-rose-400/30",
+    surfaceGradient: "from-white via-fuchsia-50/50 to-purple-50/80",
+    cardShadow: "shadow-[0_14px_38px_-14px_rgba(192,38,211,0.24)]",
+    iconBadgeGradient: "from-fuchsia-500 to-purple-600",
+    iconBadgeShadow: "shadow-fuchsia-500/30",
+    pillClasses: "border-fuchsia-200/80 bg-white/85 text-fuchsia-700",
+    gridCols: "grid-cols-3 sm:grid-cols-4 md:grid-cols-7",
+    spanClasses: "md:col-span-2",
+    skills: [
+      { name: "LangChain", Icon: SiLangchain, iconColor: "text-[#1C3C3C]" },
+      { name: "LangGraph", Icon: SiLanggraph, iconColor: "text-emerald-700" },
+      { name: "LangFuse", Icon: HiOutlineEye, iconColor: "text-rose-600" },
+      {
+        name: "MCP",
+        Icon: SiModelcontextprotocol,
+        iconColor: "text-indigo-600",
+      },
+      {
+        name: "RAG",
+        Icon: HiOutlineDocumentMagnifyingGlass,
+        iconColor: "text-violet-600",
+      },
+      { name: "Vector DBs", Icon: SiQdrant, iconColor: "text-[#DC244C]" },
+      {
+        name: "LLM Integration",
+        Icon: HiOutlineCpuChip,
+        iconColor: "text-fuchsia-600",
+      },
     ],
   },
 ];
@@ -186,7 +253,7 @@ function Skills() {
         <div className="absolute -left-24 -top-16 h-96 w-96 rounded-full bg-violet-300/20 blur-3xl" />
         <div className="absolute -right-24 top-1/4 h-96 w-96 rounded-full bg-sky-300/20 blur-3xl" />
         <div className="absolute -bottom-24 left-1/4 h-96 w-96 rounded-full bg-emerald-300/20 blur-3xl" />
-        <div className="absolute -bottom-20 right-1/4 h-96 w-96 rounded-full bg-amber-300/20 blur-3xl" />
+        <div className="absolute -bottom-20 right-1/4 h-96 w-96 rounded-full bg-fuchsia-300/20 blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-[1400px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
@@ -216,11 +283,12 @@ function Skills() {
             Skills
           </h1>
           <p className="mt-3 text-base leading-relaxed text-slate-500 sm:text-lg">
-            Technologies, frameworks, databases, and cloud tools I build with.
+            Technologies, frameworks, databases, cloud DevOps, and AI tools I
+            build with.
           </p>
         </header>
 
-        {/* 4 Category Tiles */}
+        {/* Category Tiles */}
         <section
           aria-label="Skills by category"
           className="grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-2 lg:gap-8"
@@ -238,9 +306,13 @@ function Skills() {
               iconBadgeShadow,
               pillClasses,
               gridCols,
+              spanClasses,
               skills,
             }) => (
-              <div key={id} className="group relative flex min-w-0">
+              <div
+                key={id}
+                className={`group relative flex min-w-0 ${spanClasses ?? ""}`}
+              >
                 {/* Gradient Shadow Aura */}
                 <div
                   className={`pointer-events-none absolute -inset-1 rounded-[30px] bg-gradient-to-br ${auraGradient} opacity-55 blur-xl transition-all duration-500 group-hover:-inset-1.5 group-hover:opacity-85 group-hover:blur-2xl`}
@@ -248,7 +320,7 @@ function Skills() {
                 />
 
                 <article
-                  className={`relative flex w-full min-w-0 flex-col justify-between overflow-hidden rounded-[28px] border border-white/95 bg-gradient-to-br ${surfaceGradient} p-6 ${cardShadow} backdrop-blur-xl sm:p-7 lg:p-8`}
+                  className={`relative flex w-full min-w-0 flex-col justify-start overflow-hidden rounded-[28px] border border-white/95 bg-gradient-to-br ${surfaceGradient} p-6 ${cardShadow} backdrop-blur-xl sm:p-7 lg:p-8`}
                 >
                   {/* Tile Header */}
                   <div className="mb-6 flex items-start justify-between gap-4">
@@ -275,8 +347,8 @@ function Skills() {
                     </span>
                   </div>
 
-                  {/* Skill Icons Grid */}
-                  <div className={`grid gap-3 ${gridCols}`}>
+                  {/* Skill Icons Grid (top/ceiling aligned) */}
+                  <div className={`grid content-start gap-3 ${gridCols}`}>
                     {skills.map(({ name, src, Icon, iconColor }) => (
                       <div
                         key={name}
