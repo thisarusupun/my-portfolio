@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FaAws } from "react-icons/fa";
 import {
   HiArrowUpRight,
   HiOutlineBriefcase,
@@ -12,26 +13,21 @@ import chatapp from "../assets/projects/chatapp.png";
 import contacts from "../assets/projects/contact.jpeg";
 import currencyconverter from "../assets/projects/currency-converter.png";
 import weatherapplication from "../assets/projects/weather-application.png";
-import CSS from "../assets/skills/css.png";
 import Docker from "../assets/skills/docker.png";
-import ExpressJS from "../assets/skills/expressjs.png";
-import GitHub from "../assets/skills/github.png";
-import HTML from "../assets/skills/html.png";
 import Java from "../assets/skills/java.png";
-import JavaScript from "../assets/skills/javascript.png";
 import Mongo from "../assets/skills/mongo.png";
 import MySQL from "../assets/skills/mysql.png";
-import NestJS from "../assets/skills/nestjs.png";
-import NextJS from "../assets/skills/nextjs.png";
-import NodeJS from "../assets/skills/nodejs.png";
 import ReactJS from "../assets/skills/react.png";
 import SpringBoot from "../assets/skills/springboot.png";
-import Tailwind from "../assets/skills/tailwind.png";
-import TypeScript from "../assets/skills/typescript.png";
 
-interface SkillPreview {
+interface SkillCard {
+  id: string;
   name: string;
-  src: string;
+  category: string;
+  src?: string;
+  iconKey?: "aws";
+  activeShadow: string;
+  accentText: string;
 }
 
 interface CompanyCard {
@@ -50,25 +46,71 @@ interface ProjectPreview {
   src: string;
 }
 
-type OrbitSlot = "center" | "right" | "left";
+type OrbitSlot =
+  | "center"
+  | "right"
+  | "left"
+  | "back-right"
+  | "back-left"
+  | "back";
 
-const skillPreviews: SkillPreview[] = [
-  { name: "Java", src: Java },
-  { name: "Spring Boot", src: SpringBoot },
-  { name: "React", src: ReactJS },
-  { name: "TypeScript", src: TypeScript },
-  { name: "Docker", src: Docker },
-  { name: "MongoDB", src: Mongo },
-  { name: "MySQL", src: MySQL },
-  { name: "Tailwind", src: Tailwind },
-  { name: "Node.js", src: NodeJS },
-  { name: "Next.js", src: NextJS },
-  { name: "NestJS", src: NestJS },
-  { name: "Express", src: ExpressJS },
-  { name: "JavaScript", src: JavaScript },
-  { name: "HTML", src: HTML },
-  { name: "CSS", src: CSS },
-  { name: "GitHub", src: GitHub },
+const skillCards: SkillCard[] = [
+  {
+    id: "java",
+    name: "Java",
+    category: "Backend",
+    src: Java,
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(239,68,68,0.38)]",
+    accentText: "text-rose-700",
+  },
+  {
+    id: "spring-boot",
+    name: "Spring Boot",
+    category: "Microservices",
+    src: SpringBoot,
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(34,197,94,0.38)]",
+    accentText: "text-emerald-700",
+  },
+  {
+    id: "react",
+    name: "React JS",
+    category: "Frontend",
+    src: ReactJS,
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(14,165,233,0.38)]",
+    accentText: "text-sky-700",
+  },
+  {
+    id: "mongodb",
+    name: "MongoDB",
+    category: "NoSQL DB",
+    src: Mongo,
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(16,185,129,0.38)]",
+    accentText: "text-emerald-700",
+  },
+  {
+    id: "mysql",
+    name: "MySQL",
+    category: "Relational DB",
+    src: MySQL,
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(37,99,235,0.38)]",
+    accentText: "text-blue-700",
+  },
+  {
+    id: "docker",
+    name: "Docker",
+    category: "Containers",
+    src: Docker,
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(2,132,199,0.38)]",
+    accentText: "text-sky-700",
+  },
+  {
+    id: "aws",
+    name: "AWS",
+    category: "Cloud & DevOps",
+    iconKey: "aws",
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(249,115,22,0.4)]",
+    accentText: "text-amber-700",
+  },
 ];
 
 // Initial positions: index 0 -> center (Pearson), index 1 -> right (BeeFam), index 2 -> left (High TechX)
@@ -102,7 +144,17 @@ const companyCards: CompanyCard[] = [
   },
 ];
 
-const slotOrder: OrbitSlot[] = ["center", "right", "left"];
+const companySlotOrder: OrbitSlot[] = ["center", "right", "left"];
+
+function getSkillOrbitSlot(idx: number, step: number, total: number): OrbitSlot {
+  const rel = (idx - step + total) % total;
+  if (rel === 0) return "center";
+  if (rel === 1) return "right";
+  if (rel === total - 1) return "left";
+  if (rel === 2) return "back-right";
+  if (rel === total - 2) return "back-left";
+  return "back";
+}
 
 const projectPreviews: ProjectPreview[] = [
   { name: "Chat App", tag: "Realtime", src: chatapp },
@@ -114,20 +166,34 @@ const projectPreviews: ProjectPreview[] = [
 function Home() {
   const navigate = useNavigate();
   const [orbitStep, setOrbitStep] = useState(0);
+  const [skillStep, setSkillStep] = useState(0);
 
   useEffect(() => {
-    let intervalId: number | undefined;
-    const startTimer = window.setTimeout(() => {
+    let expIntervalId: number | undefined;
+    let skillIntervalId: number | undefined;
+
+    const expStartTimer = window.setTimeout(() => {
       setOrbitStep((prev) => (prev + 1) % companyCards.length);
-      intervalId = window.setInterval(() => {
+      expIntervalId = window.setInterval(() => {
         setOrbitStep((prev) => (prev + 1) % companyCards.length);
       }, 4000);
     }, 2200);
 
+    const skillStartTimer = window.setTimeout(() => {
+      setSkillStep((prev) => (prev + 1) % skillCards.length);
+      skillIntervalId = window.setInterval(() => {
+        setSkillStep((prev) => (prev + 1) % skillCards.length);
+      }, 3200);
+    }, 1400);
+
     return () => {
-      window.clearTimeout(startTimer);
-      if (intervalId !== undefined) {
-        window.clearInterval(intervalId);
+      window.clearTimeout(expStartTimer);
+      window.clearTimeout(skillStartTimer);
+      if (expIntervalId !== undefined) {
+        window.clearInterval(expIntervalId);
+      }
+      if (skillIntervalId !== undefined) {
+        window.clearInterval(skillIntervalId);
       }
     };
   }, []);
@@ -270,7 +336,7 @@ function Home() {
                     const slotIndex =
                       (idx - orbitStep + companyCards.length) %
                       companyCards.length;
-                    const slot = slotOrder[slotIndex];
+                    const slot = companySlotOrder[slotIndex];
                     const isCenter = slot === "center";
 
                     return (
@@ -367,23 +433,73 @@ function Home() {
                 </span>
               </div>
 
-              {/* Preview: Horizontal Scrolling Skills Strip */}
-              <div className="marquee-fade-mask relative my-3 flex min-h-0 w-full flex-1 items-center overflow-hidden py-2">
-                <div className="animate-skill-marquee flex items-center gap-3.5 pr-3.5">
-                  {[...skillPreviews, ...skillPreviews].map((skill, idx) => (
-                    <div
-                      key={`${skill.name}-${idx}`}
-                      className="flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-white/95 bg-white/85 px-4 py-3 shadow-[0_6px_18px_-6px_rgba(249,115,22,0.22)] backdrop-blur-md"
-                    >
-                      <img
-                        src={skill.src}
-                        alt=""
-                        className="h-9 w-9 object-contain sm:h-10 sm:w-10"
-                      />
-                      <span className="text-[11px] font-semibold tracking-tight text-slate-700">
-                        {skill.name}
-                      </span>
-                    </div>
+              {/* Preview: 7-Tech Smooth Circular Switching Carousel */}
+              <div className="relative my-2 flex min-h-[172px] flex-1 flex-col items-center justify-center md:min-h-0">
+                <div className="relative flex w-full flex-1 items-center justify-center">
+                  {/* Subtle orbital track */}
+                  <div
+                    className="pointer-events-none absolute h-20 w-[240px] rounded-full border border-dashed border-amber-300/75 bg-amber-100/20 sm:h-24 sm:w-[340px] xl:w-[390px]"
+                    aria-hidden="true"
+                  />
+
+                  {skillCards.map((skill, idx) => {
+                    const slot = getSkillOrbitSlot(
+                      idx,
+                      skillStep,
+                      skillCards.length,
+                    );
+                    const isCenter = slot === "center";
+
+                    return (
+                      <div
+                        key={skill.id}
+                        className={`orbit-card orbit-slot-${slot} flex h-[122px] w-[122px] flex-col items-center justify-center rounded-2xl border-2 bg-white/95 px-2.5 py-2.5 backdrop-blur-md sm:h-[136px] sm:w-[136px] sm:rounded-3xl sm:px-3 xl:h-[152px] xl:w-[152px] xl:px-3.5 ${
+                          isCenter
+                            ? `border-white ${skill.activeShadow} ring-2 ring-amber-400/45`
+                            : "border-white/85 shadow-md"
+                        }`}
+                      >
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-50/90 p-2 shadow-inner sm:h-14 sm:w-14 xl:h-16 xl:w-16">
+                          {skill.iconKey === "aws" ? (
+                            <FaAws
+                              className="h-9 w-9 text-[#FF9900] sm:h-10 sm:w-10 xl:h-11 xl:w-11"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <img
+                              src={skill.src}
+                              alt=""
+                              className="h-full w-full object-contain"
+                            />
+                          )}
+                        </div>
+                        <p className="mt-1.5 w-full truncate text-center text-xs font-extrabold text-slate-900 sm:text-[13px] xl:text-sm">
+                          {skill.name}
+                        </p>
+                        <p
+                          className={`mt-0.5 w-full truncate text-center text-[10px] font-semibold xl:text-[11px] ${skill.accentText}`}
+                        >
+                          {skill.category}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Position indicator dots */}
+                <div
+                  className="mt-1 flex shrink-0 items-center gap-1.5"
+                  aria-hidden="true"
+                >
+                  {skillCards.map((skill, idx) => (
+                    <span
+                      key={skill.id}
+                      className={`h-1.5 rounded-full transition-all duration-500 ${
+                        idx === skillStep
+                          ? "w-5 bg-amber-500"
+                          : "w-1.5 bg-amber-300/75"
+                      }`}
+                    />
                   ))}
                 </div>
               </div>
@@ -394,7 +510,7 @@ function Home() {
                   Skills
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
-                  Backend, frontend, DevOps &amp; agentic AI
+                  Java, Spring Boot, React, MongoDB, MySQL, Docker &amp; AWS
                 </p>
               </div>
             </button>

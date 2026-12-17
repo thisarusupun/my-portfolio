@@ -11,12 +11,13 @@ import Skills from "./pages/Skills";
 
 function AppLayout() {
   const location = useLocation();
-  const isHome = location.pathname === "/";
+  const hideChrome =
+    location.pathname === "/" || location.pathname === "/experience";
 
   return (
     <>
-      {!isHome && <Navbar />}
-      {!isHome && <SocialIconBar />}
+      {!hideChrome && <Navbar />}
+      {!hideChrome && <SocialIconBar />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

@@ -77,6 +77,27 @@
   opacity: 0.82;
 }
 
+.orbit-slot-back-left {
+  transform: translate(-50%, -50%) translateX(-64px) translateY(-20px) scale(0.55);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.orbit-slot-back-right {
+  transform: translate(-50%, -50%) translateX(64px) translateY(-20px) scale(0.55);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.orbit-slot-back {
+  transform: translate(-50%, -50%) translateX(0px) translateY(-24px) scale(0.45);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (min-width: 640px) {
   .orbit-slot-left {
     transform: translate(-50%, -50%) translateX(-142px) translateY(-6px) scale(0.8);
