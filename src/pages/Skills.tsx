@@ -1,27 +1,31 @@
-import { useContext } from "react";
-
-import HTML from "../assets/skills/html.png";
 import CSS from "../assets/skills/css.png";
-import JavaScript from "../assets/skills/javascript.png";
-import typescript from "../assets/skills/typescript.png";
-import ReactJS from "../assets/skills/react.png";
-import NextJS from "../assets/skills/nextjs.png";
-import Tailwind from "../assets/skills/tailwind.png";
-import Java from "../assets/skills/java.png";
-import SpringBoot from "../assets/skills/springboot.png";
-import MySQL from "../assets/skills/mysql.png";
-import Mongo from "../assets/skills/mongo.png";
-import GitHub from "../assets/skills/github.png";
-import NodeJS from "../assets/skills/nodejs.png";
-import NestJS from "../assets/skills/nestjs.png";
 import Docker from "../assets/skills/docker.png";
 import ExpressJS from "../assets/skills/expressjs.png";
-import ThemeContext from "../context/ThemeContext";
+import GitHub from "../assets/skills/github.png";
+import HTML from "../assets/skills/html.png";
+import Java from "../assets/skills/java.png";
+import JavaScript from "../assets/skills/javascript.png";
+import Mongo from "../assets/skills/mongo.png";
+import MySQL from "../assets/skills/mysql.png";
+import NestJS from "../assets/skills/nestjs.png";
+import NextJS from "../assets/skills/nextjs.png";
+import NodeJS from "../assets/skills/nodejs.png";
+import ReactJS from "../assets/skills/react.png";
+import SpringBoot from "../assets/skills/springboot.png";
+import Tailwind from "../assets/skills/tailwind.png";
+import typescript from "../assets/skills/typescript.png";
+import { useTheme } from "../context/useTheme";
+
+interface TechItem {
+  src: string;
+  title: string;
+  style: string;
+}
 
 function Skills() {
-  const { theme } = useContext(ThemeContext);
+  const { theme } = useTheme();
 
-  const techs = [
+  const techs: TechItem[] = [
     {
       src: Java,
       title: "Java",
@@ -37,7 +41,6 @@ function Skills() {
       title: "TypeScript",
       style: "shadow-blue-500",
     },
-
     {
       src: ReactJS,
       title: "React JS",
@@ -48,7 +51,6 @@ function Skills() {
       title: "Next JS",
       style: "shadow-gray-600",
     },
-
     {
       src: ExpressJS,
       title: "Express JS",
@@ -79,13 +81,11 @@ function Skills() {
       title: "CSS",
       style: "shadow-blue-500",
     },
-
     {
       src: Tailwind,
       title: "Tailwind CSS",
       style: "shadow-indigo-500",
     },
-
     {
       src: MySQL,
       title: "MySQL",
@@ -110,7 +110,6 @@ function Skills() {
 
   return (
     <div
-      name="skills"
       className={`${
         theme
           ? "bg-gradient-to-b from-gray-900 to-black text-white"
@@ -129,9 +128,9 @@ function Skills() {
         </div>
 
         <div className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 text-center py-8 px-12 sm:px-0">
-          {techs.map((tech, index) => (
+          {techs.map((tech) => (
             <div
-              key={index}
+              key={tech.title}
               className={`shadow-md hover:scale-110 duration-500 py-2 rounded-lg ${tech.style}`}
             >
               <img src={tech.src} alt="" className="w-20 h-20 mx-auto" />

@@ -1,18 +1,23 @@
-import { useContext } from "react";
-import currencyconverter from "../assets/projects/currency-converter.png";
-import moviereviews from "../assets/projects/moviereviews.png";
-import employeems from "../assets/projects/Employee-MS.png";
-import contacts from "../assets/projects/contact.jpeg";
+import { GoCodeReview, GoRocket } from "react-icons/go";
 import chatapp from "../assets/projects/chatapp.png";
+import contacts from "../assets/projects/contact.jpeg";
+import currencyconverter from "../assets/projects/currency-converter.png";
+import employeems from "../assets/projects/Employee-MS.png";
+import moviereviews from "../assets/projects/moviereviews.png";
 import weatherapplication from "../assets/projects/weather-application.png";
-import { GoCodeReview } from "react-icons/go";
-import { GoRocket } from "react-icons/go";
-import ThemeContext from "../context/ThemeContext";
+import { useTheme } from "../context/useTheme";
+
+interface ProjectItem {
+  name: string;
+  src: string;
+  demo: string;
+  code: string;
+}
 
 function Projects() {
-  const { theme } = useContext(ThemeContext);
+  const { theme } = useTheme();
 
-  const projects = [
+  const projects: ProjectItem[] = [
     {
       name: "Chat Application",
       src: chatapp,
@@ -31,7 +36,6 @@ function Projects() {
       demo: "https://thisarusupun-wdp-currencyconveter.netlify.app",
       code: "https://github.com/thisarusupun/Currency-Converter.git",
     },
-
     {
       name: "Movie Reviews",
       src: moviereviews,
@@ -52,19 +56,16 @@ function Projects() {
     },
   ];
 
-  const handleDemo = ({ demo }) => {
-    // window.location.href = demo
+  const handleDemo = (demo: string) => {
     window.open(demo, "");
   };
 
-  const handleCode = ({ code }) => {
-    // window.location.href = code
+  const handleCode = (code: string) => {
     window.open(code, "");
   };
 
   return (
     <div
-      name="projects"
       className={`${
         theme
           ? "bg-gradient-to-b from-gray-900 to-black text-white"
@@ -81,11 +82,11 @@ function Projects() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 px-12 sm:px-0">
-          {projects.map((project, index) => {
+          {projects.map((project) => {
             const { name, src, demo, code } = project;
             return (
               <div
-                key={index}
+                key={name}
                 className="shadow-md shadow-gray-600 hover:shadow-yellow-400 rounded-lg p-3 flex sm:flex-col"
               >
                 <img
@@ -101,15 +102,17 @@ function Projects() {
 
                   <div className="w-full flex-col sm:flex sm:flex-row items-center justify-center py-2">
                     <button
+                      type="button"
                       className="w-28 px-6 mx-2 py-1 flex duration-200 hover:scale-105 text-white bg-gradient-to-b from-gray-900 to-black rounded-full items-center shadow-sm shadow-gray-400 hover:shadow-blue-600"
-                      onClick={() => handleDemo({ demo })}
+                      onClick={() => handleDemo(demo)}
                     >
                       Demo <GoRocket className="pl-1" size={20} />
                     </button>
 
                     <button
+                      type="button"
                       className="w-28 px-6 mx-2 mt-2 sm:my-0 py-1 sm:py-1 flex duration-200 hover:scale-105 text-white bg-gradient-to-b from-gray-900 to-black rounded-full items-center shadow-sm shadow-gray-400 hover:shadow-blue-600"
-                      onClick={() => handleCode({ code })}
+                      onClick={() => handleCode(code)}
                     >
                       Code <GoCodeReview className="pl-1" size={20} />
                     </button>

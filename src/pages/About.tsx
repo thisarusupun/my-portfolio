@@ -1,13 +1,11 @@
-import React, { useContext } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import ThemeContext from "../context/ThemeContext";
+import { useTheme } from "../context/useTheme";
 
 function About() {
-  const { theme } = useContext(ThemeContext);
+  const { theme } = useTheme();
 
   return (
     <div
-      name="about"
       className={`${
         theme
           ? "bg-gradient-to-b from-gray-900 to-black text-white"
@@ -35,7 +33,10 @@ function About() {
 
             <div>
               <a href="/cv.pdf">
-                <button className="text-white group bg-gradient-to-b from-gray-900 to-black rounded-xl px-6 py-3 my-2 flex items-center shadow-sm shadow-gray-400 hover:shadow-blue-600">
+                <button
+                  type="button"
+                  className="text-white group bg-gradient-to-b from-gray-900 to-black rounded-xl px-6 py-3 my-2 flex items-center shadow-sm shadow-gray-400 hover:shadow-blue-600"
+                >
                   Resume
                   <span className="group-hover:rotate-90 duration-500">
                     <MdOutlineKeyboardArrowRight size={25} className="ml-1" />

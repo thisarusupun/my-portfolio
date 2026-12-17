@@ -1,18 +1,19 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import Logo from "../assets/pandacoding.png";
-import ThemeContext from "../context/ThemeContext";
 import { MdDarkMode, MdOutlineLightMode } from "react-icons/md";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import type { NavLinkRenderProps } from "react-router";
+import Logo from "../assets/pandacoding.png";
+import { useTheme } from "../context/useTheme";
 
 function Navbar() {
   const [nav, setNav] = useState(false);
   const navigate = useNavigate();
-  const { theme, setTheme } = useContext(ThemeContext);
+  const { theme, setTheme } = useTheme();
 
   const surface = theme
     ? "bg-gradient-to-b from-gray-900 to-black text-gray-400"
-  : "bg-white/90 text-slate-800 border-b border-slate-200 backdrop-blur-md shadow-sm";
+    : "bg-white/90 text-slate-800 border-b border-slate-200 backdrop-blur-md shadow-sm";
 
   const links = [
     { id: 1, to: "/", label: "home" },
@@ -21,9 +22,9 @@ function Navbar() {
     { id: 4, to: "/skills", label: "skills" },
     { id: 5, to: "/projects", label: "projects" },
     { id: 6, to: "/contacts", label: "contacts" },
-  ];
+  ] as const;
 
-  const linkClass = ({ isActive }) =>
+  const linkClass = ({ isActive }: NavLinkRenderProps) =>
     `px-4 cursor-pointer capitalize font-medium transition duration-200 ${
       isActive
         ? theme

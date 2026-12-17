@@ -1,12 +1,10 @@
-import React, { useContext } from "react";
-import ThemeContext from "../context/ThemeContext";
+import { useTheme } from "../context/useTheme";
 
 function Contacts() {
-  const { theme } = useContext(ThemeContext);
+  const { theme } = useTheme();
 
   return (
     <div
-      name="contacts"
       className={`${
         theme
           ? "bg-gradient-to-b from-gray-900 to-black text-white"
@@ -33,7 +31,9 @@ function Contacts() {
               name="name"
               placeholder="Enter your name"
               className={`p-2 bg-transparent border-2 rounded-md focus:outline-none ${
-                theme ? "text-white border-gray-500" : "text-slate-900 border-slate-300"
+                theme
+                  ? "text-white border-gray-500"
+                  : "text-slate-900 border-slate-300"
               }`}
             />
 
@@ -42,21 +42,28 @@ function Contacts() {
               name="email"
               placeholder="Enter your email"
               className={`my-4 p-2 bg-transparent border-2 rounded-md focus:outline-none ${
-                theme ? "text-white border-gray-500" : "text-slate-900 border-slate-300"
+                theme
+                  ? "text-white border-gray-500"
+                  : "text-slate-900 border-slate-300"
               }`}
             />
 
             <textarea
               name="message"
               placeholder="Enter your text"
-              rows="7"
+              rows={7}
               className={`p-2 bg-transparent border-2 rounded-md focus:outline-none ${
-                theme ? "text-white border-gray-500" : "text-slate-900 border-slate-300"
+                theme
+                  ? "text-white border-gray-500"
+                  : "text-slate-900 border-slate-300"
               }`}
-            ></textarea>
+            />
 
-            <button className="text-white bg-gradient-to-b from-cyan-500 to-blue-500 px-6 py-3 my-8 mx-auto flex items-center rounded-md hover:scale-110 duration-300">
-              Let's talk
+            <button
+              type="submit"
+              className="text-white bg-gradient-to-b from-cyan-500 to-blue-500 px-6 py-3 my-8 mx-auto flex items-center rounded-md hover:scale-110 duration-300"
+            >
+              Let&apos;s talk
             </button>
           </form>
         </div>

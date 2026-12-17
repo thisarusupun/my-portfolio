@@ -1,8 +1,14 @@
-import { useContext } from "react";
-import ThemeContext from "../context/ThemeContext";
+import { useTheme } from "../context/useTheme";
+
+interface ExperienceItem {
+  role: string;
+  org: string;
+  period: string;
+  summary: string;
+}
 
 function Experience() {
-  const { theme } = useContext(ThemeContext);
+  const { theme } = useTheme();
 
   const surface = theme
     ? "bg-gradient-to-b from-gray-900 to-black text-white"
@@ -12,7 +18,7 @@ function Experience() {
     ? "bg-gray-800/60 border-gray-700"
     : "bg-white border-slate-200 shadow-sm";
 
-  const experiences = [
+  const experiences: ExperienceItem[] = [
     {
       role: "Full-Stack Developer Trainee",
       org: "Trainee Program (Reading)",

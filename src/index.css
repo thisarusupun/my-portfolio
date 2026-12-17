@@ -1,15 +1,55 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800;900&display=swap');
+@layer base {
+  body {
+    @apply font-[Raleway];
+  }
+  li {
+    @apply px-4 cursor-pointer;
+  }
+}
 
-@layer base{
-    body{
-        @apply font-[Raleway];
-    }
-    li {
-        @apply px-4;
-        @apply cursor-pointer;
-    }
+@keyframes skill-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-skill-marquee {
+  display: flex;
+  width: max-content;
+  animation: skill-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-skill-marquee,
+.group:focus-within .animate-skill-marquee {
+  animation-play-state: paused;
+}
+
+.marquee-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-skill-marquee {
+    animation: none;
+  }
 }

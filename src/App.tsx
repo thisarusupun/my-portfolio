@@ -1,13 +1,13 @@
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import SocialIconBar from "./components/SocialIconBar";
+import ThemeContextProvider from "./context/ThemeContextProvider";
 import About from "./pages/About";
 import Contacts from "./pages/Contacts";
 import Experience from "./pages/Experience";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import Skills from "./pages/Skills";
-import SocialIconBar from "./components/SocialIconBar";
-import ThemeContextProvider from "./context/ThemeContextProvider";
 
 function AppLayout() {
   const location = useLocation();
