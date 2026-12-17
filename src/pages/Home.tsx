@@ -76,28 +76,28 @@ const companyCards: CompanyCard[] = [
   {
     id: "pearson",
     company: "Pearson",
-    role: "Software Eng.",
+    role: "Software Engineer",
     monogram: "P",
     logoGradient: "from-[#005a70] via-[#007fa3] to-emerald-500",
-    activeShadow: "shadow-[0_18px_36px_-10px_rgba(0,127,163,0.42)]",
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(0,127,163,0.42)]",
     accentText: "text-teal-700",
   },
   {
     id: "beefam",
     company: "BeeFam",
-    role: "Developer",
+    role: "Software Engineer",
     monogram: "BF",
     logoGradient: "from-amber-400 via-orange-400 to-yellow-500",
-    activeShadow: "shadow-[0_18px_36px_-10px_rgba(245,158,11,0.42)]",
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(245,158,11,0.42)]",
     accentText: "text-amber-700",
   },
   {
     id: "high-techx",
     company: "High TechX",
-    role: "Assoc. SWE",
-    monogram: "HT",
+    role: "Associate Software Engineer",
+    monogram: "HTX",
     logoGradient: "from-blue-600 via-indigo-500 to-cyan-500",
-    activeShadow: "shadow-[0_18px_36px_-10px_rgba(59,130,246,0.42)]",
+    activeShadow: "shadow-[0_20px_40px_-10px_rgba(59,130,246,0.42)]",
     accentText: "text-indigo-700",
   },
 ];
@@ -133,7 +133,7 @@ function Home() {
   }, []);
 
   return (
-    <main className="relative min-h-[100dvh] w-full overflow-x-hidden bg-[#f5f7fc] text-slate-900">
+    <main className="relative min-h-[100dvh] w-full overflow-x-hidden bg-[#f5f7fc] text-slate-900 md:h-[100dvh] md:overflow-hidden">
       {/* Subtle ambient background color washes */}
       <div
         className="pointer-events-none fixed inset-0 overflow-hidden"
@@ -145,10 +145,10 @@ function Home() {
         <div className="absolute -bottom-20 right-1/4 h-96 w-96 rounded-full bg-sky-300/25 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-[1440px] flex-col justify-center p-5 sm:p-8 md:p-10 lg:p-12 xl:p-14">
-        <div className="grid w-full flex-1 grid-cols-1 gap-6 sm:gap-7 md:grid-cols-2 md:grid-rows-2 md:gap-8 lg:gap-10">
+      <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-[1440px] flex-col p-5 sm:p-6 md:h-full md:min-h-0 md:p-7 lg:p-9 xl:p-11">
+        <div className="grid min-h-0 w-full flex-1 grid-cols-1 gap-6 md:grid-cols-2 md:grid-rows-2 md:gap-7 lg:gap-8">
           {/* TILE 1: ABOUT ME */}
-          <div className="group relative flex min-w-0">
+          <div className="group relative flex min-h-0 min-w-0">
             {/* Gradient Shadow Aura */}
             <div
               className="pointer-events-none absolute -inset-1 rounded-[30px] bg-gradient-to-br from-violet-500/35 via-indigo-400/25 to-fuchsia-400/35 opacity-60 blur-xl transition-all duration-500 group-hover:-inset-1.5 group-hover:opacity-95 group-hover:blur-2xl"
@@ -157,7 +157,7 @@ function Home() {
             <button
               type="button"
               onClick={() => navigate("/about")}
-              className="relative flex w-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-white via-violet-50/55 to-indigo-50/80 p-7 text-left shadow-[0_14px_38px_-14px_rgba(99,102,241,0.28)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 sm:p-8 lg:p-10"
+              className="relative flex h-full w-full min-h-0 min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-white via-violet-50/55 to-indigo-50/80 p-6 text-left shadow-[0_14px_38px_-14px_rgba(99,102,241,0.28)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 sm:p-7 lg:p-8"
             >
               <div
                 className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-gradient-to-br from-violet-400/20 to-fuchsia-300/20 blur-2xl transition-transform duration-500 group-hover:scale-125"
@@ -165,55 +165,57 @@ function Home() {
               />
 
               {/* Header */}
-              <div className="relative flex items-center justify-between gap-4">
+              <div className="relative flex shrink-0 items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-md shadow-indigo-500/30">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-md shadow-indigo-500/30">
                     <HiOutlineUser className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="rounded-full border border-violet-200/80 bg-white/80 px-3 py-1 text-xs font-semibold tracking-wide text-violet-700">
                     Profile
                   </span>
                 </div>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-violet-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-violet-400 group-hover:bg-violet-600 group-hover:text-white">
-                  <HiArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-violet-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-violet-400 group-hover:bg-violet-600 group-hover:text-white">
+                  <HiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
 
               {/* Preview: Panda Avatar + Identity */}
-              <div className="relative my-6 flex items-center gap-4 rounded-2xl border border-white/90 bg-white/75 p-4 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.18)] backdrop-blur-md transition-transform duration-300 group-hover:scale-[1.01] sm:gap-5 sm:p-5">
-                <div className="relative shrink-0">
-                  <div className="rounded-full bg-gradient-to-tr from-violet-500 via-indigo-500 to-fuchsia-400 p-[3px] shadow-lg shadow-indigo-500/25">
-                    <img
-                      src={PandaAvatar}
-                      alt="Thisaru Supun"
-                      className="h-16 w-16 rounded-full bg-white object-cover sm:h-20 sm:w-20"
+              <div className="relative my-3 flex min-h-0 flex-1 items-center">
+                <div className="flex w-full items-center gap-4 rounded-2xl border border-white/90 bg-white/75 p-4 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.18)] backdrop-blur-md transition-transform duration-300 group-hover:scale-[1.01] sm:gap-5 lg:p-5">
+                  <div className="relative shrink-0">
+                    <div className="rounded-full bg-gradient-to-tr from-violet-500 via-indigo-500 to-fuchsia-400 p-[3px] shadow-lg shadow-indigo-500/25">
+                      <img
+                        src={PandaAvatar}
+                        alt="Thisaru Supun"
+                        className="h-16 w-16 rounded-full bg-white object-cover lg:h-20 lg:w-20"
+                      />
+                    </div>
+                    <span
+                      className="absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500 shadow-sm"
+                      aria-hidden="true"
                     />
                   </div>
-                  <span
-                    className="absolute bottom-0.5 right-0.5 h-4 w-4 rounded-full border-2 border-white bg-emerald-500 shadow-sm"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-base font-bold text-slate-900 sm:text-lg">
-                    Thisaru Supun
-                  </p>
-                  <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
-                    Software Engineer @ Pearson
-                  </p>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
-                    Microservices, React micro-frontends, AWS &amp; Agentic AI ·
-                    MSc CS @ UoM.
-                  </p>
+                  <div className="min-w-0">
+                    <p className="truncate text-base font-bold text-slate-900 lg:text-lg">
+                      Thisaru Supun
+                    </p>
+                    <p className="text-xs font-semibold text-indigo-600 lg:text-sm">
+                      Software Engineer @ Pearson
+                    </p>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500 lg:text-sm">
+                      Microservices, React micro-frontends, AWS &amp; Agentic AI
+                      · MSc CS @ UoM.
+                    </p>
+                  </div>
                 </div>
               </div>
 
               {/* Footer Title */}
-              <div className="relative">
-                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <div className="relative shrink-0">
+                <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl lg:text-[26px]">
                   About me
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
                   Background, education &amp; resume
                 </p>
               </div>
@@ -221,7 +223,7 @@ function Home() {
           </div>
 
           {/* TILE 2: EXPERIENCE */}
-          <div className="group relative flex min-w-0">
+          <div className="group relative flex min-h-0 min-w-0">
             {/* Gradient Shadow Aura */}
             <div
               className="pointer-events-none absolute -inset-1 rounded-[30px] bg-gradient-to-br from-emerald-400/35 via-teal-400/25 to-cyan-400/35 opacity-60 blur-xl transition-all duration-500 group-hover:-inset-1.5 group-hover:opacity-95 group-hover:blur-2xl"
@@ -230,7 +232,7 @@ function Home() {
             <button
               type="button"
               onClick={() => navigate("/experience")}
-              className="relative flex w-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-white via-emerald-50/50 to-teal-50/80 p-7 text-left shadow-[0_14px_38px_-14px_rgba(16,185,129,0.26)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500 sm:p-8 lg:p-10"
+              className="relative flex h-full w-full min-h-0 min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-white via-emerald-50/50 to-teal-50/80 p-6 text-left shadow-[0_14px_38px_-14px_rgba(16,185,129,0.26)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500 sm:p-7 lg:p-8"
             >
               <div
                 className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-gradient-to-br from-emerald-400/20 to-cyan-300/20 blur-2xl transition-transform duration-500 group-hover:scale-125"
@@ -238,9 +240,9 @@ function Home() {
               />
 
               {/* Header */}
-              <div className="relative flex items-center justify-between gap-4">
+              <div className="relative flex shrink-0 items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30">
                     <HiOutlineBriefcase
                       className="h-5 w-5"
                       aria-hidden="true"
@@ -250,17 +252,17 @@ function Home() {
                     Career Journey
                   </span>
                 </div>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-emerald-400 group-hover:bg-emerald-600 group-hover:text-white">
-                  <HiArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-emerald-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-emerald-400 group-hover:bg-emerald-600 group-hover:text-white">
+                  <HiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
 
-              {/* Preview: 3 Square Company Cards Smoothly Circling Every 4s */}
-              <div className="relative my-4 flex flex-col items-center">
-                <div className="relative flex h-36 w-full items-center justify-center sm:h-40">
+              {/* Preview: 3 Larger Square Company Cards Smoothly Circling Every 4s */}
+              <div className="relative my-2 flex min-h-[172px] flex-1 flex-col items-center justify-center md:min-h-0">
+                <div className="relative flex w-full flex-1 items-center justify-center">
                   {/* Subtle orbital track */}
                   <div
-                    className="pointer-events-none absolute h-20 w-[235px] rounded-full border border-dashed border-emerald-300/70 bg-emerald-100/20 sm:h-24 sm:w-[300px]"
+                    className="pointer-events-none absolute h-20 w-[240px] rounded-full border border-dashed border-emerald-300/70 bg-emerald-100/20 sm:h-24 sm:w-[340px] xl:w-[390px]"
                     aria-hidden="true"
                   />
 
@@ -274,24 +276,24 @@ function Home() {
                     return (
                       <div
                         key={item.id}
-                        className={`orbit-card orbit-slot-${slot} flex h-24 w-24 flex-col items-center justify-center rounded-2xl border-2 bg-white/95 p-2.5 backdrop-blur-md sm:h-[108px] sm:w-[108px] ${
+                        className={`orbit-card orbit-slot-${slot} flex h-[122px] w-[122px] flex-col items-center justify-center rounded-2xl border-2 bg-white/95 px-2.5 py-2.5 backdrop-blur-md sm:h-[136px] sm:w-[136px] sm:rounded-3xl sm:px-3 xl:h-[152px] xl:w-[152px] xl:px-3.5 ${
                           isCenter
-                            ? `border-white ${item.activeShadow} ring-2 ring-emerald-400/35`
-                            : "border-white/80 shadow-md"
+                            ? `border-white ${item.activeShadow} ring-2 ring-emerald-400/40`
+                            : "border-white/85 shadow-md"
                         }`}
                       >
                         <div
-                          className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${item.logoGradient} text-white shadow-sm sm:h-12 sm:w-12`}
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${item.logoGradient} text-white shadow-md sm:h-14 sm:w-14 xl:h-16 xl:w-16`}
                         >
-                          <span className="text-lg font-black tracking-tight sm:text-xl">
+                          <span className="text-lg font-black tracking-tight sm:text-xl xl:text-2xl">
                             {item.monogram}
                           </span>
                         </div>
-                        <p className="mt-1.5 w-full truncate text-center text-[11px] font-extrabold text-slate-800 sm:text-xs">
+                        <p className="mt-1.5 w-full truncate text-center text-xs font-extrabold text-slate-900 sm:text-[13px] xl:text-sm">
                           {item.company}
                         </p>
                         <p
-                          className={`w-full truncate text-center text-[9px] font-semibold ${item.accentText}`}
+                          className={`mt-0.5 line-clamp-2 w-full text-center text-[10px] font-semibold leading-tight xl:text-[11px] ${item.accentText}`}
                         >
                           {item.role}
                         </p>
@@ -301,7 +303,10 @@ function Home() {
                 </div>
 
                 {/* Position indicator dots */}
-                <div className="mt-1 flex items-center gap-1.5" aria-hidden="true">
+                <div
+                  className="mt-1 flex shrink-0 items-center gap-1.5"
+                  aria-hidden="true"
+                >
                   {companyCards.map((item, idx) => (
                     <span
                       key={item.id}
@@ -316,11 +321,11 @@ function Home() {
               </div>
 
               {/* Footer Title */}
-              <div className="relative">
-                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <div className="relative shrink-0">
+                <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl lg:text-[26px]">
                   Experience
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
                   Pearson, High TechX Solutions &amp; BeeFam
                 </p>
               </div>
@@ -328,7 +333,7 @@ function Home() {
           </div>
 
           {/* TILE 3: SKILLS */}
-          <div className="group relative flex min-w-0">
+          <div className="group relative flex min-h-0 min-w-0">
             {/* Gradient Shadow Aura */}
             <div
               className="pointer-events-none absolute -inset-1 rounded-[30px] bg-gradient-to-br from-amber-400/35 via-orange-400/25 to-rose-400/35 opacity-60 blur-xl transition-all duration-500 group-hover:-inset-1.5 group-hover:opacity-95 group-hover:blur-2xl"
@@ -337,7 +342,7 @@ function Home() {
             <button
               type="button"
               onClick={() => navigate("/skills")}
-              className="relative flex w-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-white via-amber-50/55 to-orange-50/80 p-7 text-left shadow-[0_14px_38px_-14px_rgba(245,158,11,0.28)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 sm:p-8 lg:p-10"
+              className="relative flex h-full w-full min-h-0 min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-white via-amber-50/55 to-orange-50/80 p-6 text-left shadow-[0_14px_38px_-14px_rgba(245,158,11,0.28)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500 sm:p-7 lg:p-8"
             >
               <div
                 className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-gradient-to-br from-amber-400/20 to-rose-300/20 blur-2xl transition-transform duration-500 group-hover:scale-125"
@@ -345,9 +350,9 @@ function Home() {
               />
 
               {/* Header */}
-              <div className="relative flex items-center justify-between gap-4">
+              <div className="relative flex shrink-0 items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-orange-500/30">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-orange-500/30">
                     <HiOutlineSparkles
                       className="h-5 w-5"
                       aria-hidden="true"
@@ -357,13 +362,13 @@ function Home() {
                     Full-Stack · Cloud · AI
                   </span>
                 </div>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-amber-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-amber-400 group-hover:bg-orange-500 group-hover:text-white">
-                  <HiArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-amber-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-amber-400 group-hover:bg-orange-500 group-hover:text-white">
+                  <HiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
 
               {/* Preview: Horizontal Scrolling Skills Strip */}
-              <div className="marquee-fade-mask relative my-6 w-full overflow-hidden py-2">
+              <div className="marquee-fade-mask relative my-3 flex min-h-0 w-full flex-1 items-center overflow-hidden py-2">
                 <div className="animate-skill-marquee flex items-center gap-3.5 pr-3.5">
                   {[...skillPreviews, ...skillPreviews].map((skill, idx) => (
                     <div
@@ -384,11 +389,11 @@ function Home() {
               </div>
 
               {/* Footer Title */}
-              <div className="relative">
-                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <div className="relative shrink-0">
+                <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl lg:text-[26px]">
                   Skills
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
                   Backend, frontend, DevOps &amp; agentic AI
                 </p>
               </div>
@@ -396,7 +401,7 @@ function Home() {
           </div>
 
           {/* TILE 4: PROJECTS */}
-          <div className="group relative flex min-w-0">
+          <div className="group relative flex min-h-0 min-w-0">
             {/* Gradient Shadow Aura */}
             <div
               className="pointer-events-none absolute -inset-1 rounded-[30px] bg-gradient-to-br from-sky-400/35 via-blue-500/25 to-indigo-500/35 opacity-60 blur-xl transition-all duration-500 group-hover:-inset-1.5 group-hover:opacity-95 group-hover:blur-2xl"
@@ -405,7 +410,7 @@ function Home() {
             <button
               type="button"
               onClick={() => navigate("/projects")}
-              className="relative flex w-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-white via-sky-50/55 to-blue-50/80 p-7 text-left shadow-[0_14px_38px_-14px_rgba(14,165,233,0.28)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 sm:p-8 lg:p-10"
+              className="relative flex h-full w-full min-h-0 min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-br from-white via-sky-50/55 to-blue-50/80 p-6 text-left shadow-[0_14px_38px_-14px_rgba(14,165,233,0.28)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 sm:p-7 lg:p-8"
             >
               <div
                 className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-gradient-to-br from-sky-400/20 to-indigo-400/20 blur-2xl transition-transform duration-500 group-hover:scale-125"
@@ -413,9 +418,9 @@ function Home() {
               />
 
               {/* Header */}
-              <div className="relative flex items-center justify-between gap-4">
+              <div className="relative flex shrink-0 items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-blue-500/30">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-blue-500/30">
                     <HiOutlineFolderOpen
                       className="h-5 w-5"
                       aria-hidden="true"
@@ -425,43 +430,45 @@ function Home() {
                     AI &amp; Web Works
                   </span>
                 </div>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sky-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-sky-400 group-hover:bg-blue-600 group-hover:text-white">
-                  <HiArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-sky-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-sky-400 group-hover:bg-blue-600 group-hover:text-white">
+                  <HiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
 
               {/* Preview: Mini Project Thumbnails Grid */}
-              <div className="relative my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {projectPreviews.map((project) => (
-                  <div
-                    key={project.name}
-                    className="overflow-hidden rounded-xl border border-white/95 bg-white/85 shadow-[0_8px_20px_-8px_rgba(37,99,235,0.22)] transition-transform duration-300 group-hover:-translate-y-0.5"
-                  >
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                      <img
-                        src={project.src}
-                        alt=""
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+              <div className="relative my-3 flex min-h-0 flex-1 items-center">
+                <div className="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4 lg:gap-3">
+                  {projectPreviews.map((project) => (
+                    <div
+                      key={project.name}
+                      className="overflow-hidden rounded-xl border border-white/95 bg-white/85 shadow-[0_8px_20px_-8px_rgba(37,99,235,0.22)] transition-transform duration-300 group-hover:-translate-y-0.5"
+                    >
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                        <img
+                          src={project.src}
+                          alt=""
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="px-2 py-1.5">
+                        <p className="truncate text-xs font-bold text-slate-800">
+                          {project.name}
+                        </p>
+                        <p className="truncate text-[10px] font-medium text-sky-600">
+                          {project.tag}
+                        </p>
+                      </div>
                     </div>
-                    <div className="px-2.5 py-1.5">
-                      <p className="truncate text-xs font-bold text-slate-800">
-                        {project.name}
-                      </p>
-                      <p className="truncate text-[10px] font-medium text-sky-600">
-                        {project.tag}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
 
               {/* Footer Title */}
-              <div className="relative">
-                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <div className="relative shrink-0">
+                <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl lg:text-[26px]">
                   Projects
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
                   AI E-Commerce, microservices &amp; web apps
                 </p>
               </div>

@@ -60,29 +60,38 @@
 }
 
 .orbit-slot-center {
-  transform: translate(-50%, -50%) translateX(0px) translateY(8px) scale(1.16);
+  transform: translate(-50%, -50%) translateX(0px) translateY(4px) scale(1.1);
   z-index: 30;
   opacity: 1;
 }
 
 .orbit-slot-left {
-  transform: translate(-50%, -50%) translateX(-96px) translateY(-10px) scale(0.8);
+  transform: translate(-50%, -50%) translateX(-98px) translateY(-6px) scale(0.78);
   z-index: 20;
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .orbit-slot-right {
-  transform: translate(-50%, -50%) translateX(96px) translateY(-10px) scale(0.8);
+  transform: translate(-50%, -50%) translateX(98px) translateY(-6px) scale(0.78);
   z-index: 10;
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 @media (min-width: 640px) {
   .orbit-slot-left {
-    transform: translate(-50%, -50%) translateX(-128px) translateY(-10px) scale(0.8);
+    transform: translate(-50%, -50%) translateX(-142px) translateY(-6px) scale(0.8);
   }
   .orbit-slot-right {
-    transform: translate(-50%, -50%) translateX(128px) translateY(-10px) scale(0.8);
+    transform: translate(-50%, -50%) translateX(142px) translateY(-6px) scale(0.8);
+  }
+}
+
+@media (min-width: 1280px) {
+  .orbit-slot-left {
+    transform: translate(-50%, -50%) translateX(-172px) translateY(-6px) scale(0.82);
+  }
+  .orbit-slot-right {
+    transform: translate(-50%, -50%) translateX(172px) translateY(-6px) scale(0.82);
   }
 }
 
