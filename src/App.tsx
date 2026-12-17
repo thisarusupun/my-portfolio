@@ -14,7 +14,8 @@ function AppLayout() {
   const hideChrome =
     location.pathname === "/" ||
     location.pathname === "/experience" ||
-    location.pathname === "/skills";
+    location.pathname === "/skills" ||
+    location.pathname === "/projects";
 
   return (
     <>

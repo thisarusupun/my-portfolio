@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
+import type { IconType } from "react-icons";
 import { FaAws } from "react-icons/fa";
 import {
   HiArrowUpRight,
   HiOutlineBriefcase,
+  HiOutlineCpuChip,
   HiOutlineFolderOpen,
+  HiOutlineMapPin,
+  HiOutlineShoppingBag,
   HiOutlineSparkles,
+  HiOutlineTicket,
   HiOutlineUser,
 } from "react-icons/hi2";
 import { useNavigate } from "react-router-dom";
 import PandaAvatar from "../assets/pandacoding.png";
-import chatapp from "../assets/projects/chatapp.png";
-import contacts from "../assets/projects/contact.jpeg";
-import currencyconverter from "../assets/projects/currency-converter.png";
-import weatherapplication from "../assets/projects/weather-application.png";
 import Docker from "../assets/skills/docker.png";
 import Java from "../assets/skills/java.png";
 import Mongo from "../assets/skills/mongo.png";
@@ -43,7 +44,9 @@ interface CompanyCard {
 interface ProjectPreview {
   name: string;
   tag: string;
-  src: string;
+  Icon: IconType;
+  badgeGradient: string;
+  tagColor: string;
 }
 
 type OrbitSlot =
@@ -157,10 +160,34 @@ function getSkillOrbitSlot(idx: number, step: number, total: number): OrbitSlot 
 }
 
 const projectPreviews: ProjectPreview[] = [
-  { name: "Chat App", tag: "Realtime", src: chatapp },
-  { name: "Weather App", tag: "API", src: weatherapplication },
-  { name: "Contacts", tag: "Full-Stack", src: contacts },
-  { name: "Currency", tag: "Web Tool", src: currencyconverter },
+  {
+    name: "E-Commerce",
+    tag: "Spring · Kafka",
+    Icon: HiOutlineShoppingBag,
+    badgeGradient: "from-sky-500 to-blue-600",
+    tagColor: "text-sky-600",
+  },
+  {
+    name: "Ride Stream",
+    tag: "Event-Driven",
+    Icon: HiOutlineMapPin,
+    badgeGradient: "from-emerald-500 to-teal-600",
+    tagColor: "text-emerald-600",
+  },
+  {
+    name: "Booking API",
+    tag: "Go · Concurrency",
+    Icon: HiOutlineTicket,
+    badgeGradient: "from-amber-500 to-orange-500",
+    tagColor: "text-amber-600",
+  },
+  {
+    name: "Codebase AI",
+    tag: "RAG · MCP",
+    Icon: HiOutlineCpuChip,
+    badgeGradient: "from-fuchsia-500 to-violet-600",
+    tagColor: "text-violet-600",
+  },
 ];
 
 function Home() {
@@ -543,7 +570,7 @@ function Home() {
                     />
                   </span>
                   <span className="rounded-full border border-sky-200/80 bg-white/80 px-3 py-1 text-xs font-semibold tracking-wide text-sky-700">
-                    AI &amp; Web Works
+                    5 Featured Works
                   </span>
                 </div>
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-sky-200/70 bg-white/80 text-slate-600 shadow-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-sky-400 group-hover:bg-blue-600 group-hover:text-white">
@@ -551,31 +578,31 @@ function Home() {
                 </span>
               </div>
 
-              {/* Preview: Mini Project Thumbnails Grid */}
+              {/* Preview: Mini Flagship Project Cards */}
               <div className="relative my-3 flex min-h-0 flex-1 items-center">
                 <div className="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4 lg:gap-3">
-                  {projectPreviews.map((project) => (
-                    <div
-                      key={project.name}
-                      className="overflow-hidden rounded-xl border border-white/95 bg-white/85 shadow-[0_8px_20px_-8px_rgba(37,99,235,0.22)] transition-transform duration-300 group-hover:-translate-y-0.5"
-                    >
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                        <img
-                          src={project.src}
-                          alt=""
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="px-2 py-1.5">
-                        <p className="truncate text-xs font-bold text-slate-800">
-                          {project.name}
+                  {projectPreviews.map(
+                    ({ name, tag, Icon, badgeGradient, tagColor }) => (
+                      <div
+                        key={name}
+                        className="flex flex-col items-center justify-center rounded-2xl border border-white/95 bg-white/85 px-2.5 py-3.5 text-center shadow-[0_8px_20px_-8px_rgba(37,99,235,0.2)] backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-0.5"
+                      >
+                        <span
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${badgeGradient} text-white shadow-sm`}
+                        >
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <p className="mt-2 w-full truncate text-xs font-extrabold text-slate-800">
+                          {name}
                         </p>
-                        <p className="truncate text-[10px] font-medium text-sky-600">
-                          {project.tag}
+                        <p
+                          className={`mt-0.5 w-full truncate text-[10px] font-semibold ${tagColor}`}
+                        >
+                          {tag}
                         </p>
                       </div>
-                    </div>
-                  ))}
+                    ),
+                  )}
                 </div>
               </div>
 
@@ -585,7 +612,7 @@ function Home() {
                   Projects
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
-                  AI E-Commerce, microservices &amp; web apps
+                  Microservices, Golang, Agentic AI &amp; Big Data
                 </p>
               </div>
             </button>
