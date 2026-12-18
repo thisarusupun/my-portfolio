@@ -10,44 +10,6 @@
   }
 }
 
-@keyframes skill-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-skill-marquee {
-  display: flex;
-  width: max-content;
-  animation: skill-marquee 28s linear infinite;
-  will-change: transform;
-}
-
-.group:hover .animate-skill-marquee,
-.group:focus-within .animate-skill-marquee {
-  animation-play-state: paused;
-}
-
-.marquee-fade-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
-}
-
 .orbit-card {
   position: absolute;
   top: 50%;
@@ -60,39 +22,39 @@
 }
 
 .orbit-slot-center {
-  transform: translate(-50%, -50%) translateX(0px) translateY(4px) scale(1.1);
+  transform: translate(-50%, -50%) translateX(0px) translateY(3px) scale(1.08);
   z-index: 30;
   opacity: 1;
 }
 
 .orbit-slot-left {
-  transform: translate(-50%, -50%) translateX(-98px) translateY(-6px) scale(0.78);
+  transform: translate(-50%, -50%) translateX(-46px) translateY(-5px) scale(0.7);
   z-index: 20;
-  opacity: 0.82;
+  opacity: 0.78;
 }
 
 .orbit-slot-right {
-  transform: translate(-50%, -50%) translateX(98px) translateY(-6px) scale(0.78);
+  transform: translate(-50%, -50%) translateX(46px) translateY(-5px) scale(0.7);
   z-index: 10;
-  opacity: 0.82;
+  opacity: 0.78;
 }
 
 .orbit-slot-back-left {
-  transform: translate(-50%, -50%) translateX(-64px) translateY(-20px) scale(0.55);
+  transform: translate(-50%, -50%) translateX(-30px) translateY(-16px) scale(0.5);
   z-index: 5;
   opacity: 0;
   pointer-events: none;
 }
 
 .orbit-slot-back-right {
-  transform: translate(-50%, -50%) translateX(64px) translateY(-20px) scale(0.55);
+  transform: translate(-50%, -50%) translateX(30px) translateY(-16px) scale(0.5);
   z-index: 5;
   opacity: 0;
   pointer-events: none;
 }
 
 .orbit-slot-back {
-  transform: translate(-50%, -50%) translateX(0px) translateY(-24px) scale(0.45);
+  transform: translate(-50%, -50%) translateX(0px) translateY(-20px) scale(0.42);
   z-index: 1;
   opacity: 0;
   pointer-events: none;
@@ -100,24 +62,45 @@
 
 @media (min-width: 640px) {
   .orbit-slot-left {
-    transform: translate(-50%, -50%) translateX(-142px) translateY(-6px) scale(0.8);
+    transform: translate(-50%, -50%) translateX(-92px) translateY(-6px) scale(0.76);
   }
   .orbit-slot-right {
-    transform: translate(-50%, -50%) translateX(142px) translateY(-6px) scale(0.8);
+    transform: translate(-50%, -50%) translateX(92px) translateY(-6px) scale(0.76);
+  }
+  .orbit-slot-back-left {
+    transform: translate(-50%, -50%) translateX(-56px) translateY(-18px) scale(0.54);
+  }
+  .orbit-slot-back-right {
+    transform: translate(-50%, -50%) translateX(56px) translateY(-18px) scale(0.54);
+  }
+}
+
+@media (min-width: 1024px) {
+  .orbit-slot-left {
+    transform: translate(-50%, -50%) translateX(-88px) translateY(-6px) scale(0.76);
+  }
+  .orbit-slot-right {
+    transform: translate(-50%, -50%) translateX(88px) translateY(-6px) scale(0.76);
   }
 }
 
 @media (min-width: 1280px) {
+  .orbit-slot-center {
+    transform: translate(-50%, -50%) translateX(0px) translateY(4px) scale(1.1);
+  }
   .orbit-slot-left {
-    transform: translate(-50%, -50%) translateX(-172px) translateY(-6px) scale(0.82);
+    transform: translate(-50%, -50%) translateX(-114px) translateY(-6px) scale(0.78);
   }
   .orbit-slot-right {
-    transform: translate(-50%, -50%) translateX(172px) translateY(-6px) scale(0.82);
+    transform: translate(-50%, -50%) translateX(114px) translateY(-6px) scale(0.78);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-skill-marquee {
-    animation-play-state: paused;
+@media (min-width: 1536px) {
+  .orbit-slot-left {
+    transform: translate(-50%, -50%) translateX(-132px) translateY(-6px) scale(0.8);
+  }
+  .orbit-slot-right {
+    transform: translate(-50%, -50%) translateX(132px) translateY(-6px) scale(0.8);
   }
 }

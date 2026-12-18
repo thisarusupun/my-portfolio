@@ -10,7 +10,7 @@ import {
 } from "react-icons/hi2";
 import { SiGmail } from "react-icons/si";
 import { useNavigate } from "react-router-dom";
-import PandaAvatar from "../assets/pandacoding.png";
+import ProfilePhoto from "../assets/profile.jpg";
 
 interface EducationItem {
   degree: string;
@@ -152,9 +152,9 @@ function About() {
                   <div className="relative shrink-0">
                     <div className="rounded-full bg-gradient-to-tr from-violet-500 via-indigo-500 to-fuchsia-400 p-[3px] shadow-lg shadow-indigo-500/25">
                       <img
-                        src={PandaAvatar}
+                        src={ProfilePhoto}
                         alt="Thisaru Supun"
-                        className="h-18 w-18 rounded-full bg-white object-cover sm:h-20 sm:w-20"
+                        className="h-18 w-18 rounded-full bg-white object-cover object-top sm:h-20 sm:w-20"
                       />
                     </div>
                     <span
